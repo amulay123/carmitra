@@ -3,6 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Google Analytics 4 (WeSafeQR property, shared by all WeSafeQR sites). KEEP THIS when updating the site.
+         It runs only on carmitra.wesafeqr.com, so previews and test copies are not counted. -->
+    <script>
+      (function () {
+        if (location.hostname !== "carmitra.wesafeqr.com") return
+
+        // Only these addresses are counted. Every other page can carry a person's or tag's details,
+        // so from the first one a visitor opens, Analytics stays off until the site is loaded again.
+        var isPublic = function (path) { return /^\/$/.test(path) }
+        var off = !isPublic(location.pathname)
+        Object.defineProperty(window, "ga-disable-G-TBR1K93BH9", { get: function () { return (off = off || !isPublic(location.pathname)) } })
+        if (off) return
+
+        window.dataLayer = window.dataLayer || []
+        window.gtag = function () { dataLayer.push(arguments) }
+        gtag("js", new Date())
+        // Don't pass on the address of a private page the visitor came from.
+        var from = document.referrer.indexOf(location.origin + "/") === 0 ? document.referrer.slice(location.origin.length).split(/[?#]/)[0] : "/"
+        gtag("config", "G-TBR1K93BH9", isPublic(from) ? {} : { page_referrer: location.origin })
+        var ga = document.createElement("script")
+        ga.async = true
+        ga.src = "https://www.googletagmanager.com/gtag/js?id=G-TBR1K93BH9"
+        document.head.appendChild(ga)
+      })()
+    </script>
+    <!-- End Google Analytics -->
     <title>Carmitra: a QR sticker for your car or bike</title>
     <meta name="description" content="Put a Carmitra QR sticker on your car or bike. Anyone who needs you can scan it and reach you, and your number stays hidden unless you choose to show it." />
     <meta name="theme-color" content="#15161a" />
