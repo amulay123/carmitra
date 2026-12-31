@@ -4,3 +4,5 @@ Disallow: /auth
 Disallow: /v/
 Disallow: /t/
 Disallow: /c/
+
+Sitemap: https://carmitra.wesafeqr.com/sitemap.xml
