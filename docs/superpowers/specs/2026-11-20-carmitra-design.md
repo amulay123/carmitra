@@ -1,6 +1,7 @@
 # Carmitra: design
 
-Date: 20 November 2026. Status: approved and built. The sections below describe what exists.
+Date: 20 November 2026. Status: approved and built. The sections below describe what exists,
+except the home page (the home parts of sections 6 and 7), replaced on 2 January 2027: see README.md.
 
 Sources: PetSafeQR (`../PetsafeQR`, its design in
 `docs/superpowers/specs/2026-11-18-petsafeqr-design.md`), the WeSafe QR app (`../wesafe-rewamp`),

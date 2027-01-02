@@ -10,11 +10,18 @@ from TommyAndFurry's logo. Users are shared with WeSafe QR (same Firebase projec
 
 | Folder | What it is |
 |---|---|
-| `web/` | The website: home page, owner app, scan and chat pages (React, Vite, Tailwind) |
+| `web/src/site/` | The home page (React, its own plain CSS). Built to ready HTML by `web/prerender.mjs`, for search engines |
+| `web/` | Everything else people see: owner app, scan and chat pages (React, Vite, Tailwind) |
 | `api/` | The server: every write, the chat and its limits, WhatsApp alerts (Express, firebase-admin) |
 | `shared/` | Validation rules, ID and plate formats, and types used by both |
 | `firebase/` | Database rules, with their tests |
 | `scripts/` | Sticker batches, local sample data, the Netlify build |
+
+The home page is `web/index.html`; every other address is `web/shell.html`. Prices, questions and contact
+details are in `web/src/site/content.ts`. Photos are WebP, in `web/public/img`, in two sizes each.
+
+Orders open in WhatsApp as a message, and the team replies with a payment link. Next to build: the emergency
+choice on the scan page, the alert count with top-ups and renewal, and online payment.
 
 ## Run it locally
 
