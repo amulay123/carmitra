@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
+<!-- The home page, in React: src/site. Every other address is the app, in shell.html. -->
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Google Analytics 4 (WeSafeQR property, shared by all WeSafeQR sites). KEEP THIS when updating the site.
          It runs only on carmitra.wesafeqr.com, so previews and test copies are not counted. -->
     <script>
@@ -29,15 +30,39 @@
       })()
     </script>
     <!-- End Google Analytics -->
-    <title>Carmitra: a QR sticker for your car or bike</title>
-    <meta name="description" content="Put a Carmitra QR sticker on your car or bike. Anyone who needs you can scan it and reach you, and your number stays hidden unless you choose to show it." />
-    <meta name="theme-color" content="#15161a" />
-    <meta property="og:title" content="Carmitra" />
-    <meta property="og:description" content="A QR sticker that lets people reach a vehicle's owner." />
+    <title>Carmitra: car QR sticker to contact the owner or alert family</title>
+    <meta name="description" content="A ₹249 QR sticker for your car windscreen. Anyone can scan it to message you without seeing your number, or to alert your family after an accident. No app." />
+    <link rel="canonical" href="https://carmitra.wesafeqr.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#1D1F22" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Carmitra by WeSafeQR" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://carmitra.wesafeqr.com/" />
+    <meta property="og:title" content="Carmitra: car QR sticker to contact the owner or alert family" />
+    <meta property="og:description" content="A ₹249 QR sticker for your car windscreen. Anyone can scan it to message you without seeing your number, or to alert your family after an accident. No app." />
+    <!-- JPEG, not WebP: some chat apps can't preview WebP. -->
+    <meta property="og:image" content="https://carmitra.wesafeqr.com/img/og-carmitra.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Carmitra: one scan reaches you, or your family. A QR sticker on a car windscreen." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/img/windscreen-sticker-1500.webp"
+      imagesrcset="/img/windscreen-sticker-750.webp 750w, /img/windscreen-sticker-1500.webp 1500w"
+      imagesizes="(max-width: 960px) 100vw, 50vw"
+      fetchpriority="high"
+    />
+    <!--structured-data-->
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root"><!--page--></div>
+    <script type="module" src="/src/site/main.tsx"></script>
   </body>
 </html>

@@ -8,7 +8,6 @@ import { OwnerDataProvider } from "@/data/OwnerData"
 
 const named = <K extends string>(load: () => Promise<Record<K, () => ReactNode>>, name: K) => lazy(async () => ({ default: (await load())[name] }))
 
-const HomePage = named(() => import("@/pages/home/HomePage"), "HomePage")
 const SignInPage = named(() => import("@/pages/auth/SignInPage"), "SignInPage")
 const ScanPage = named(() => import("@/pages/scan/ScanPage"), "ScanPage")
 const TagPage = named(() => import("@/pages/scan/TagPage"), "TagPage")
@@ -23,6 +22,12 @@ const OwnerChatPage = named(() => import("@/pages/app/OwnerChatPage"), "OwnerCha
 const LinkStickerPage = named(() => import("@/pages/app/LinkStickerPage"), "LinkStickerPage")
 const GetStickerPage = named(() => import("@/pages/app/GetStickerPage"), "GetStickerPage")
 const SettingsPage = named(() => import("@/pages/app/SettingsPage"), "SettingsPage")
+
+/** The home page is a document of its own (index.html, src/site), so going there loads it. */
+function GoHome() {
+  useEffect(() => window.location.replace("/"), [])
+  return <PageSkeleton />
+}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -51,7 +56,7 @@ export function App() {
         <ScrollToTop />
         <Suspense fallback={<PageSkeleton />}>
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<GoHome />} />
             <Route path="/auth" element={<SignInPage />} />
             <Route path="/v/:cmtId" element={<ScanPage />} />
             <Route path="/t/:code" element={<TagPage />} />
